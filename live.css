@@ -111,9 +111,28 @@ h1 {
   height: auto;
   image-rendering: pixelated;
 }
-#download,
+.tools,
 #sound {
   justify-self: end;
+}
+.tools {
+  display: flex;
+  gap: 12px;
+}
+#tilt[aria-pressed='true'] {
+  color: var(--color);
+}
+#tilt svg {
+  width: 22px;
+  height: 22px;
+}
+@container page (width < 880px) {
+  .tools {
+    gap: 0;
+  }
+  #tilt span {
+    display: none;
+  }
 }
 #download:hover,
 footer button:hover {
@@ -406,15 +425,73 @@ footer[data-start] #transport span {
     display: none;
   }
 }
+@container page (width < 358px) {
+  footer[data-start] #transport {
+    padding-inline: 6px;
+    font-size: 13px;
+  }
+  footer[data-start] #transport svg {
+    display: none;
+  }
+}
+#scrub {
+  display: grid;
+  min-width: 0;
+  align-items: center;
+  position: relative;
+  height: 44px;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+/* One keyboard / assistive-technology control for the whole strip. */
+#kit-range {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+#kit-range:focus-visible + #timeline {
+  outline: 2px solid var(--color);
+  outline-offset: 7px;
+}
 #timeline {
   display: flex;
-  gap: clamp(1px, 0.2vw, 4px);
+  margin-inline: calc(var(--gap) / -2);
+  --gap: clamp(1px, 0.2vw, 4px);
 }
 #timeline i {
   flex: 1;
   background: #363738;
   height: 4px;
-  border-radius: 0;
+  margin-inline: calc(var(--gap) / 2);
+}
+#timeline i[data-preview] {
+  background: var(--ink);
+  transform: scaleY(3);
+}
+#kit-tip {
+  position: absolute;
+  bottom: 100%;
+  transform: translateX(clamp(10px - var(--screen-x), -50%, 100vw - var(--screen-x) - 100% - 10px));
+  font-size: 16px;
+  line-height: 20px;
+  white-space: nowrap;
+  background: #070905;
+  border: 2px solid var(--color);
+  padding: 5px 10px;
+  box-shadow: 0 3px 12px #000b;
+  cursor: default;
+}
+#kit-tip::before {
+  content: attr(data-number);
+  color: var(--color);
+  margin-right: 10px;
 }
 #timeline i[data-active] {
   background: var(--color);
@@ -474,7 +551,7 @@ footer[data-start] #transport span {
     display: none;
   }
   #download {
-    margin-inline: max(-12px, calc(-1 * var(--edge)));
+    margin-right: max(-12px, calc(-1 * var(--edge)));
   }
   #download svg {
     width: 24px;
@@ -515,7 +592,7 @@ footer[data-start] #transport span {
     grid-template-columns: 1fr auto;
     height: 96px;
   }
-  #download {
+  .tools {
     grid-area: 1 / 2;
   }
   .selector {
@@ -531,6 +608,24 @@ footer[data-start] #transport span {
   #beats {
     width: 100cqi;
     max-width: none;
+  }
+}
+@container page (660px <= width < 750px) {
+  .tools:has(#tilt:not([hidden])) #download span {
+    display: none;
+  }
+}
+@container page (480px <= width < 512px) {
+  header:has(#tilt:not([hidden])) #mark {
+    width: 50px;
+  }
+}
+@container page (338px <= width < 480px) {
+  #tilt span {
+    display: inline;
+  }
+  .tools {
+    gap: 14px;
   }
 }
 @media (prefers-reduced-motion: no-preference) {
