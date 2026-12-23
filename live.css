@@ -133,8 +133,7 @@ ui-select-trigger {
   background: color-mix(in srgb, var(--color) 5%, black);
   border: 2px solid color-mix(in srgb, var(--color) 55%, #101010);
 }
-#back,
-#forward {
+.selector :where(#back, #forward) {
   color: var(--color);
 }
 #back {
@@ -155,14 +154,24 @@ ui-select-trigger {
 #choose[aria-expanded='true'] svg {
   transform: rotate(180deg);
 }
-.selector button:hover,
+.selector button:active,
 #choose[aria-expanded='true'] {
   color: black;
   background: var(--color);
   border-color: var(--color);
 }
-#choose:is(:hover, [aria-expanded='true']) svg {
+#choose:is(:active, [aria-expanded='true']) svg {
   color: currentColor;
+}
+@media (hover: hover) and (pointer: fine) {
+  .selector button:hover {
+    color: black;
+    background: var(--color);
+    border-color: var(--color);
+  }
+  #choose:hover svg {
+    color: currentColor;
+  }
 }
 #beats:not(:defined) {
   display: none;
