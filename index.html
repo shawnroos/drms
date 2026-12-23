@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#000000" />
+    <title>DRMS — Drum synthesizer for Polyend Tracker CE</title>
+    <meta
+      name="description"
+      content="Hear 56 DRMS kits on ten beats. A drum synthesizer for Polyend Tracker+ and Tracker Mini running Community Edition."
+    />
+    <link rel="icon" href="icon.svg" />
+    <link rel="preload" as="font" href="grid.ttf" type="font/ttf" crossorigin />
+    <link rel="stylesheet" href="layer.css" />
+    <link rel="stylesheet" href="live.css" />
+    <link rel="preload" href="bank.json" as="fetch" crossorigin />
+    <script type="module" src="live.js"></script>
+  </head>
+  <body>
+    <svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="arrow" viewBox="0 0 24 24">
+        <path
+          stroke="none"
+          fill="currentColor"
+          d="M6 1h4v3h3v3h3v3h3v4h-3v3h-3v3h-3v3H6v-4h3v-3h3v-3h3v-2h-3V8H9V5H6Z"
+        />
+      </symbol>
+      <symbol id="play" viewBox="0 0 24 24"><path d="M6 4L19 12 6 20Z" fill="currentColor" /></symbol>
+      <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4" /></symbol>
+      <symbol id="speaker" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9Z" /></symbol>
+    </svg>
+    <header>
+      <h1>
+        <canvas id="mark" width="112" height="32" aria-hidden="true"></canvas><span class="sr">DRMS</span>
+        <span class="tagline">Drum Synth for<br />Polyend Tracker+ / Mini</span>
+      </h1>
+      <div class="selector" role="group" aria-label="Beat">
+        <ui-button
+          ><button id="back" aria-label="Previous beat">
+            <svg class="left"><use href="#arrow" /></svg></button
+        ></ui-button>
+        <ui-select id="picker" default-value="0">
+          <ui-select-label class="sr">Beat</ui-select-label>
+          <ui-select-trigger>
+            <button id="choose">
+              <ui-select-value id="beat"></ui-select-value
+              ><svg viewBox="0 0 12 8">
+                <path stroke="none" fill="currentColor" d="M0 1h12v2h-2v2H8v2H4V5H2V3H0Z" />
+              </svg>
+            </button>
+          </ui-select-trigger>
+          <ui-select-content id="beats" side="bottom" align="center" side-offset="6"></ui-select-content>
+        </ui-select>
+        <ui-button
+          ><button id="forward" aria-label="Next beat">
+            <svg><use href="#arrow" /></svg></button
+        ></ui-button>
+      </div>
+      <ui-button
+        ><button id="download" aria-label="Download latest release">
+          <span>Download</span
+          ><svg viewBox="0 0 24 24">
+            <path
+              fill="currentColor"
+              stroke="none"
+              d="M10 2h4v8h3V8h3v4h-3v2h-3v3h-4v-3H7v-2H4V8h3v2h3ZM2 16h3v3h14v-3h3v6H2Z"
+            />
+          </svg></button
+      ></ui-button>
+    </header>
+    <main aria-label="Drum kits">
+      <div id="view">
+        <canvas id="stage" aria-hidden="true"></canvas>
+        <div id="flat" hidden></div>
+      </div>
+      <span id="kit" class="sr" role="status"></span>
+      <ui-button
+        ><button class="skip" id="previous" aria-label="Previous kit">
+          <svg class="left"><use href="#arrow" /></svg></button
+      ></ui-button>
+      <ui-button
+        ><button class="skip" id="next" aria-label="Next kit">
+          <svg><use href="#arrow" /></svg></button
+      ></ui-button>
+      <noscript>Enable JavaScript to play DRMS.</noscript>
+    </main>
+    <footer data-start>
+      <ui-button
+        ><button id="transport" aria-label="Play with sound">
+          <svg><use href="#play" /></svg><span>Play with sound</span>
+        </button></ui-button
+      >
+      <div id="timeline" aria-hidden="true"></div>
+      <ui-button
+        ><button id="sound" aria-label="Play muted">
+          <svg viewBox="0 0 24 24">
+            <use href="#speaker" />
+            <path class="off" d="m16 10 5 5m0-5-5 5" />
+            <path class="on" d="M16 8q4 4 0 8M19 5q7 7 0 14" /></svg
+          ><span>Play muted</span>
+        </button></ui-button
+      >
+    </footer>
+    <p id="notice" role="status"></p>
+  </body>
+</html>
