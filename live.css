@@ -404,35 +404,42 @@ footer {
 #transport {
   justify-self: start;
 }
-footer[data-start] {
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  gap: clamp(8px, 2vw, 24px);
+/* Keep the camera framed for the performance, but offer only the two ways in. */
+body.waiting :is(header, #surface, .skip, #transport, #scrub),
+body:not(.ready) :is(#enter, footer),
+body:not(.waiting) #enter {
+  visibility: hidden;
+  opacity: 0;
 }
-footer[data-start] #transport {
-  margin-left: 0;
-  padding: 0 clamp(10px, 1vw, 16px);
-  color: black;
+#enter {
+  position: absolute;
+  z-index: 2;
+  top: 51%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  min-height: clamp(48px, 7dvh, 64px);
+  padding: 0 clamp(20px, 2.5vw, 36px);
   background: var(--color);
+  color: #040605;
+  white-space: nowrap;
+  font-size: clamp(18px, 2.7dvh, 24px);
+  box-shadow: 0 0 32px #aeff321c;
 }
-footer[data-start] #transport:hover {
-  background: var(--ink);
+#enter svg {
+  width: 1em;
+  height: 1em;
 }
-footer[data-start] #transport span {
-  display: inline;
+#enter[aria-busy='true'] {
+  cursor: progress;
 }
-@media (max-width: 480px) {
-  footer[data-start] #sound span {
-    display: none;
+@media (hover: hover) and (pointer: fine) {
+  #enter:hover {
+    background: var(--ink);
   }
 }
-@container page (width < 358px) {
-  footer[data-start] #transport {
-    padding-inline: 6px;
-    font-size: 13px;
-  }
-  footer[data-start] #transport svg {
-    display: none;
-  }
+.waiting #sound {
+  font-size: 16px;
+  color: #cbc9bb;
 }
 #scrub {
   display: grid;
@@ -634,7 +641,7 @@ footer[data-start] #transport span {
     transition: opacity 280ms ease-out;
   }
   /* Reserve the final framing, but don't paint or focus the controls during startup. */
-  body:not(.ready) :is(header, footer, .skip) {
+  body:not(.ready) :is(header, footer, .skip, #surface) {
     visibility: hidden;
     opacity: 0;
   }

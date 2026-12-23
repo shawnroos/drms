@@ -29,7 +29,7 @@
     <link rel="preload" href="bank.json" as="fetch" crossorigin />
     <script type="module" src="live.js"></script>
   </head>
-  <body>
+  <body class="waiting">
     <svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
       <symbol id="arrow" viewBox="0 0 24 24">
         <path
@@ -89,6 +89,12 @@
         ></ui-button>
       </div>
     </header>
+    <ui-button>
+      <button id="enter" aria-describedby="intro">
+        <svg aria-hidden="true"><use href="#play" /></svg><span>Play with sound</span>
+      </button>
+    </ui-button>
+    <span id="intro" hidden>DRMS, drum synth for Polyend Tracker+ and Mini</span>
     <main aria-label="Drum kits">
       <div id="view">
         <canvas id="stage" aria-hidden="true"></canvas>
@@ -105,10 +111,10 @@
       ></ui-button>
       <noscript>Enable JavaScript to play DRMS.</noscript>
     </main>
-    <footer data-start>
+    <footer>
       <ui-button
-        ><button id="transport" aria-label="Play with sound">
-          <svg><use href="#play" /></svg><span>Play with sound</span>
+        ><button id="transport" aria-label="Play">
+          <svg><use href="#play" /></svg><span>Play</span>
         </button></ui-button
       >
       <div id="scrub">
