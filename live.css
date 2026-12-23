@@ -511,7 +511,17 @@ footer[data-start] #transport span {
   }
   .selector {
     grid-column: 1 / -1;
-    justify-self: center;
+  }
+  #picker {
+    display: flex;
+    flex: 1;
+  }
+  #choose {
+    width: 100%;
+  }
+  #beats {
+    width: 100cqi;
+    max-width: none;
   }
 }
 @media (prefers-reduced-motion: no-preference) {
