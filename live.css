@@ -787,6 +787,45 @@ ui-dialog-backdrop {
     gap: 14px;
   }
 }
+/* One fixed raster across the scene and the controls. It stays on the glass
+   when the camera moves. All layers are neutral, including the grain. */
+@media (forced-colors: none) and (prefers-contrast: no-preference) {
+  /* The SDK opens menus and dialogs in the browser's top layer.
+     Move the same viewport overlay there rather than stacking two rasters. */
+  :root::after,
+  :is(#beats, #alpha):popover-open::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    pointer-events: none;
+    /* Square phosphor cells: the broad row gaps carry the scan, while the
+       softer columns divide the lit part of each row without tinting it. */
+    --pitch: 3px;
+    background:
+      linear-gradient(to bottom, #0006, #0004 17%, transparent 37% 77%, #0006) 0 0 / 100% var(--pitch),
+      linear-gradient(to right, #0000000b, transparent 50%, #0000000b) 0 0 / var(--pitch) 100%,
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cfilter id='n' color-interpolation-filters='sRGB'%3E%3CfeTurbulence baseFrequency='.81' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cpath fill='white' opacity='.062' filter='url(%23n)' d='M0 0h170v170H0z'/%3E%3C/svg%3E") 0 0 / 125px 125px;
+  }
+  :root:has(:is(#beats, #alpha):popover-open)::after {
+    content: none;
+  }
+  body {
+    text-shadow: 0 0 2px color-mix(in srgb, currentColor 35%, transparent),
+      0 0 7px color-mix(in srgb, currentColor 28%, transparent);
+  }
+  #mark,
+  header svg,
+  footer svg {
+    filter: drop-shadow(0 0 3px color-mix(in srgb, currentColor 36%, transparent));
+  }
+  #enter,
+  #beats ui-select-item:is(:hover, [data-highlighted]),
+  .selector button {
+    text-shadow: none;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   header,
   footer {

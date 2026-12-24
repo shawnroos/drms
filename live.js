@@ -4346,7 +4346,6 @@ void main(){
   // Deflect the raster very slightly. There is no glass or silhouette.
   float d2=dot(st,st);
   vec2 uv=.5+.5*st*(1.+.007*d2);
-  vec2 grid=uv*vec2(1920.,1080.);
   vec3 black=vec3(4.,6.,5.)/255.;
   vec3 col;
   {
@@ -4354,11 +4353,9 @@ void main(){
     vec3 bloom=textureLod(signalTex,uv,2.1).rgb*.16+
                textureLod(signalTex,uv,3.6).rgb*.12+
                textureLod(signalTex,uv,5.25).rgb*.076;
-    float power=dot(beam,vec3(.21,.72,.07));
-    // The bright parts of the scan open up as the beam current increases.
-    float raster=1.-(.265+.09*(1.-power))*(.5+.5*cos(2.513274*grid.y));
-    vec3 stripes=1.+.046*cos(grid.x*3.141593+vec3(0.,2.0944,4.1888));
-    vec3 emit=(beam*1.16+bloom*.63)*raster*stripes;
+    // The final viewport supplies the raster. A second grid here would
+    // produce interference as the camera moves relative to the projection.
+    vec3 emit=beam*1.16+bloom*.63;
     emit.r*=mix(1.,.803,smoothstep(.07,.5,beam.g-beam.b));emit.b*=.985;
     emit=emit/(1.+.22*max(emit-.8,0.));
     col=max(vec3(0.),emit-.22*black)*(1.-.077*d2);
@@ -4432,7 +4429,9 @@ void main(){
   vec3 g1=textureLod(sceneTex,uv,2.7+blur).rgb;
   vec3 g2=textureLod(sceneTex,uv,4.55+blur).rgb;
   vec3 g3=textureLod(sceneTex,uv,6.25+blur).rgb;
-  col+=max(vec3(0.),g1-.045)*.138+g2*.122+g3*.097;
+  // Short-range phosphor spill retains the source hue, even on the deck.
+  vec3 core=textureLod(sceneTex,uv,1.45+blur).rgb;
+  col+=max(vec3(0.),core-.08)*.12+max(vec3(0.),g1-.045)*.17+g2*.122+g3*.097;
   // Light scattering between the LCD and the pattern in the air above.
   // Vary the density along rays from each screen column, not in screen space.
   float up=839.-p.y;
