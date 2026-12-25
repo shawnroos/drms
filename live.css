@@ -21,7 +21,8 @@ body {
   container: page / inline-size;
   margin: 0;
   display: grid;
-  grid-template-rows: auto minmax(0, 1fr) auto;
+  --footer-height: clamp(45px, 6dvh, 56px);
+  grid-template-rows: auto minmax(0, 1fr) auto var(--footer-height);
   height: 100vh;
   height: 100dvh;
   padding: env(safe-area-inset-top) max(var(--edge), env(safe-area-inset-right)) env(safe-area-inset-bottom)
@@ -84,6 +85,7 @@ svg {
   height: 1px;
 }
 header,
+#playback,
 footer {
   display: grid;
   align-items: center;
@@ -160,6 +162,7 @@ h1 {
   }
 }
 #download:hover,
+#playback button:hover,
 footer button:hover {
   color: var(--color);
 }
@@ -268,9 +271,6 @@ main {
   place-items: center;
   container-type: size;
   touch-action: pan-y;
-}
-footer {
-  grid-row: 3;
 }
 #view {
   position: absolute;
@@ -423,18 +423,55 @@ main .skip:hover {
     right: max(0px, calc(50% - var(--title-rail, 42vw) - 22px));
   }
 }
-footer {
-  grid-template-columns: minmax(125px, 1fr) minmax(0, 4fr) minmax(125px, 1fr);
+#playback {
+  grid-row: 3;
+  grid-template-columns: minmax(140px, 1fr) minmax(0, 4fr) minmax(140px, 1fr);
   gap: 24px;
-  height: clamp(58px, 8dvh, 88px);
-  color: var(--ink);
+  height: clamp(48px, 7dvh, 80px);
 }
 #transport {
   justify-self: start;
 }
-/* Keep the camera framed for the performance, but offer only the two ways in. */
-body.waiting :is(header, #surface, .skip, #transport, #scrub),
-body:not(.ready) :is(#enter, footer),
+footer {
+  grid-row: 4;
+  grid-template-columns: 1fr auto;
+  column-gap: 12px;
+  border-top: 1px solid #373930;
+  font-size: clamp(12px, 1.1vw, 15px);
+  color: #b6b6ac;
+}
+footer nav {
+  display: flex;
+  gap: clamp(16px, 2vw, 32px);
+  color: var(--ink);
+}
+footer nav button {
+  padding-inline: 6px;
+  margin-inline: -6px;
+}
+footer nav button:focus-visible {
+  outline-offset: -2px;
+}
+@media (max-width: 600px) {
+  body {
+    --footer-height: 70px;
+  }
+  footer {
+    grid-template-columns: 1fr;
+    grid-template-rows: 25px 44px;
+    justify-items: center;
+  }
+  footer > span {
+    align-self: end;
+  }
+  footer nav {
+    gap: 24px;
+  }
+}
+/* Keep downloads and release notes available before starting playback. */
+body.waiting header :is(h1, .selector, .tools > ui-button, #download),
+body.waiting :is(#surface, .skip, #transport, #scrub),
+body:not(.ready) :is(#enter, #playback, footer),
 body:not(.waiting) #enter {
   visibility: hidden;
   opacity: 0;
@@ -571,11 +608,13 @@ ui-dialog-backdrop {
   inset: 0;
   background: #000c;
 }
-#alpha {
+ui-dialog-content {
+  --inset: clamp(16px, 4vw, 26px);
+  --stripe: 0px;
   position: fixed;
   inset: 0;
   margin: auto;
-  width: min(490px, 100vw - 28px);
+  width: min(530px, 100vw - 28px);
   height: fit-content;
   max-height: calc(100dvh - 28px);
   overflow: auto;
@@ -583,73 +622,211 @@ ui-dialog-backdrop {
   background: #070905;
   color: var(--ink);
   border: 2px solid var(--color);
-  padding: clamp(16px, 4vw, 26px);
+  padding: var(--inset);
   font-size: 16px;
 }
-#alpha ui-dialog-close button {
+#alpha {
+  --stripe: 16px;
+}
+#alpha::before {
+  content: '';
+  display: block;
+  height: var(--stripe);
+  margin: calc(-1 * var(--inset)) calc(-1 * var(--inset)) var(--inset);
+  background:
+    repeating-linear-gradient(45deg, var(--color) 0 8px, transparent 8px 16px) top / 100% 50% no-repeat,
+    repeating-linear-gradient(135deg, var(--color) 0 8px, transparent 8px 16px) bottom / 100% 50% no-repeat;
+}
+ui-dialog-content ui-dialog-close button {
   position: absolute;
-  top: 6px;
+  top: calc(var(--stripe) + var(--inset) - 12px);
   right: 6px;
 }
-#alpha ui-dialog-title {
+ui-dialog-content ui-dialog-title,
+ui-dialog-content ui-dialog-description,
+.packages .description {
+  text-wrap: balance;
+}
+ui-dialog-content ui-dialog-title {
   display: block;
   margin-right: 29px;
   color: var(--color);
   font-size: clamp(16px, 4.9vw, 22px);
 }
-#alpha ui-dialog-description {
+ui-dialog-content ui-dialog-description {
   display: block;
   margin-top: 22px;
 }
-#alpha p {
+ui-dialog-content p {
+  text-wrap: pretty;
   margin: 12px 0 0;
   font: 15px/1.45 system-ui, sans-serif;
   color: #c8c8bf;
 }
-:root:not([data-alpha]) .packages,
+/* Keep Close in reach while the sound guide scrolls. */
+#guide:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  width: min(590px, 100vw - 28px);
+  height: min(800px, 100dvh - 28px);
+}
+#guide ui-dialog-title {
+  flex: none;
+}
+.guide-body {
+  margin-top: 20px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #595b50 transparent;
+}
+.guide-body:focus-visible {
+  outline: 2px solid var(--color);
+  outline-offset: 3px;
+}
+#guide ui-dialog-description {
+  margin: 0;
+}
+#guide h2,
+#guide h3 {
+  margin: 22px 0 0;
+  font: inherit;
+  color: var(--color);
+}
+#guide h3 {
+  margin-top: 14px;
+  color: var(--ink);
+}
+#guide p {
+  margin-top: 8px;
+}
+#guide details {
+  border-top: 1px solid #373930;
+}
+#guide details:first-of-type {
+  margin-top: 16px;
+}
+#guide details:last-of-type {
+  border-bottom: 1px solid #373930;
+}
+#guide summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  list-style: none;
+  cursor: pointer;
+  font-size: clamp(13px, 3.6vw, 16px);
+}
+#guide summary::-webkit-details-marker {
+  display: none;
+}
+#guide summary span {
+  margin-left: auto;
+  color: #c8c8bf;
+  font: 13px system-ui, sans-serif;
+}
+#guide summary::after {
+  content: '';
+  width: 12px;
+  height: 12px;
+  background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat;
+}
+#guide details[open] summary::after {
+  background-size: 100% 2px, 0 0;
+}
+#guide summary:focus-visible {
+  padding-inline: 6px;
+  outline: 2px solid var(--color);
+  outline-offset: -2px;
+}
+#guide summary:hover,
+#guide details[open] summary {
+  color: var(--color);
+}
+#guide dl {
+  display: grid;
+  grid-template-columns: 32% 1fr;
+  gap: 4px 10px;
+  margin: 10px 0 20px;
+  font: 14px/1.45 system-ui, sans-serif;
+}
+#guide dt {
+  color: var(--color);
+}
+#guide dd {
+  margin: 0;
+  text-wrap: balance;
+}
+#changes section {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid #373930;
+}
+#changes h2 {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin: 0;
+  font: inherit;
+}
+#changes time {
+  color: var(--color);
+  font-size: 13px;
+}
+#changes p {
+  margin-top: 8px;
+}
+:root:not([data-alpha]):not([data-downloads]) .packages,
 :root[data-alpha] .private-note {
   display: none;
 }
 .packages p {
-  padding-bottom: 20px;
+  padding-bottom: 16px;
 }
 .packages a {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto auto;
   align-items: center;
-  gap: 10px;
-  min-height: 50px;
-  padding: 7px 10px;
-  color: inherit;
+  gap: 6px 10px;
+  padding: 14px 6px;
+  color: var(--color);
   text-decoration: none;
-  border-bottom: 1px solid #373930;
+  border-top: 1px solid #373930;
 }
-.packages a span {
-  margin-left: auto;
-  text-align: right;
-  font: 13px/1.3 system-ui, sans-serif;
+.packages .count {
+  font: 14px/1.3 system-ui, sans-serif;
+}
+.packages .description {
+  grid-column: 1 / -1;
+  color: var(--ink);
+  font: 15px/1.4 system-ui, sans-serif;
 }
 .packages a::after {
+  grid-area: 1 / 3;
   content: '';
   background: currentColor;
   width: 15px;
   height: 15px;
-  flex: none;
   clip-path: polygon(40% 0, 60% 0, 60% 45%, 80% 45%, 50% 76%, 20% 45%, 40% 45%, 40% 0, 0 0, 0 84%, 100% 84%, 100% 100%, 0 100%, 0 0);
 }
-.packages a:first-of-type {
-  color: black;
-  background: var(--color);
-}
-.packages a:is(:focus-visible, :hover) {
-  background: var(--ink);
-  color: black;
+.packages a:is(:focus-visible, :active) {
   outline: 2px solid var(--color);
   outline-offset: 1px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .packages a:hover {
+    background: color-mix(in srgb, var(--color) 10%, transparent);
+  }
 }
 #notice:not(:empty) {
   position: fixed;
   z-index: 4;
-  bottom: calc(10dvh + env(safe-area-inset-bottom));
+  bottom: calc(10dvh + var(--footer-height) + env(safe-area-inset-bottom));
   left: 50%;
   transform: translateX(-50%);
   padding: 12px 18px;
@@ -675,7 +852,8 @@ ui-dialog-backdrop {
     --edge: 16px;
     font-size: 16px;
   }
-  #transport span {
+  #transport span,
+  body:not(.waiting) #sound span {
     display: none;
   }
   #sound {
@@ -684,7 +862,7 @@ ui-dialog-backdrop {
   #transport {
     margin-left: -10px;
   }
-  footer {
+  #playback {
     grid-template-columns: auto 1fr auto;
     gap: 12px;
   }
@@ -725,7 +903,7 @@ ui-dialog-backdrop {
 }
 @media (max-height: 520px) {
   header,
-  footer {
+  #playback {
     height: 48px;
   }
   #beats {
@@ -793,7 +971,7 @@ ui-dialog-backdrop {
   /* The SDK opens menus and dialogs in the browser's top layer.
      Move the same viewport overlay there rather than stacking two rasters. */
   :root::after,
-  :is(#beats, #alpha):popover-open::after {
+  :is(#beats, ui-dialog-content):popover-open::after {
     content: '';
     position: fixed;
     inset: 0;
@@ -807,7 +985,7 @@ ui-dialog-backdrop {
       linear-gradient(to right, #0000000b, transparent 50%, #0000000b) 0 0 / var(--pitch) 100%,
       url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cfilter id='n' color-interpolation-filters='sRGB'%3E%3CfeTurbulence baseFrequency='.81' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cpath fill='white' opacity='.062' filter='url(%23n)' d='M0 0h170v170H0z'/%3E%3C/svg%3E") 0 0 / 125px 125px;
   }
-  :root:has(:is(#beats, #alpha):popover-open)::after {
+  :root:has(:is(#beats, ui-dialog-content):popover-open)::after {
     content: none;
   }
   body {
@@ -816,6 +994,7 @@ ui-dialog-backdrop {
   }
   #mark,
   header svg,
+  #playback svg,
   footer svg {
     filter: drop-shadow(0 0 3px color-mix(in srgb, currentColor 36%, transparent));
   }
@@ -828,11 +1007,12 @@ ui-dialog-backdrop {
 
 @media (prefers-reduced-motion: no-preference) {
   header,
+  #playback,
   footer {
     transition: opacity 280ms ease-out;
   }
   /* Reserve the final framing, but don't paint or focus the controls during startup. */
-  body:not(.ready) :is(header, footer, .skip, #surface) {
+  body:not(.ready) :is(header, #playback, footer, .skip, #surface) {
     visibility: hidden;
     opacity: 0;
   }

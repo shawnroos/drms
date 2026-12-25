@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-downloads>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
@@ -86,7 +86,7 @@
         </ui-button>
         <ui-dialog id="release">
           <ui-dialog-trigger>
-            <button id="download" aria-label="Download DRMS 0.15.0 Alpha 1">
+            <button id="download" aria-label="Download DRMS 0.15.0 Alpha 2">
               <span>Download</span>
               <svg aria-hidden="true" viewBox="0 0 24 24">
               <path
@@ -104,10 +104,27 @@
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" /></svg>
               </button>
             </ui-dialog-close>
-            <ui-dialog-title>DRMS 0.15.0 Alpha 1</ui-dialog-title>
+            <ui-dialog-title>DRMS 0.15.0 Alpha 2</ui-dialog-title>
             <ui-dialog-description>DRMS is currently in early alpha.</ui-dialog-description>
             <p>For Tracker+ and Tracker Mini with Community Edition 1.1.1. Hardware testing is still pending.</p>
-            <p class="private-note">Downloads are private during this alpha.</p>
+            <div class="packages">
+              <p>Choose one of three versions of the same 56 kits. Each ZIP includes the synth. Back up your SD card before installing.</p>
+              <a href="alpha/DRMS-0.15.0-alpha.2-Grid.zip" download
+                 aria-label="Download Grid, 56 kits" aria-describedby="grid-description">
+                <span>Grid</span><span class="count">56 kits</span>
+                <span id="grid-description" class="description">Play eight drums across all 48 pads on Tracker+. Each drum gets six pads, so a snare roll or cymbal choke takes one tap.</span>
+              </a>
+              <a href="alpha/DRMS-0.15.0-alpha.2-Performance.zip" download
+                 aria-label="Download Performance, 56 kits" aria-describedby="performance-description">
+                <span>Performance</span><span class="count">56 kits</span>
+                <span id="performance-description" class="description">Vary step volume to change how each drum sounds. Six macros let you shape one or two sounds at a time.</span>
+              </a>
+              <a href="alpha/DRMS-0.15.0-alpha.2-Thud.zip" download
+                 aria-label="Download Thud, 56 kits and two Hats kits" aria-describedby="thud-description">
+                <span>Thud</span><span class="count">56 + 2 kits</span>
+                <span id="thud-description" class="description">Turn M1 for a punchier kick. Includes two extra kits in Hats: 888 and 999. Turn M3 to open or close the hats.</span>
+              </a>
+            </div>
           </ui-dialog-content>
         </ui-dialog>
       </div>
@@ -135,7 +152,7 @@
       ></ui-button>
       <noscript>Enable JavaScript to play DRMS.</noscript>
     </main>
-    <footer>
+    <div id="playback" role="group" aria-label="Playback">
       <ui-button
         ><button id="transport" aria-label="Play">
           <svg><use href="#play" /></svg><span>Play</span>
@@ -155,6 +172,200 @@
           ><span>Play muted</span>
         </button></ui-button
       >
+    </div>
+    <footer>
+      <span>Made by Shawn Roos in Cape Town.</span>
+      <nav aria-label="DRMS">
+        <ui-dialog-trigger for="release"><button id="footer-download">Download</button></ui-dialog-trigger>
+        <ui-dialog-trigger for="updates"><button id="changelog">Changelog</button></ui-dialog-trigger>
+        <ui-dialog-trigger for="about"><button>About</button></ui-dialog-trigger>
+      </nav>
+      <ui-dialog id="updates">
+        <ui-dialog-backdrop hidden></ui-dialog-backdrop>
+        <ui-dialog-content id="changes" hidden>
+          <ui-dialog-close>
+            <button aria-label="Close">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" /></svg>
+            </button>
+          </ui-dialog-close>
+          <ui-dialog-title>Changelog</ui-dialog-title>
+          <!-- changelog:start -->
+          <section>
+            <h2>Web player <time datetime="2026-12-25">25 Dec 2026</time></h2>
+            <p>The public player now counts visits, playback starts, kit and beat choices, shares, download interest and errors without cookies. Automatic kit changes do not count as choices.</p>
+          </section>
+          <section>
+            <h2>0.15.0 Alpha 2 <time datetime="2026-12-25">25 Dec 2026</time></h2>
+            <p>The 888 and 999 each get a new closed and open hi-hat, bringing DRMS to 176 sounds.</p>
+            <p>In two new Thud kits, turn M3 Hats from tight to loose. Step volume changes the attack, tone and length of each hit. Existing kits keep their original sounds.</p>
+          </section>
+          <section>
+            <h2>Web player <time datetime="2026-12-24">24 Dec 2026</time></h2>
+            <p>Fine CRT scanlines now cover the whole player and the image you see when you share a link.</p>
+            <p>DRMS now asks Safari to play drums as media. This can help if Silent Mode mutes the drums on your iPhone.</p>
+          </section>
+          <section>
+            <h2>Web player <time datetime="2026-12-23">23 Dec 2026</time></h2>
+            <p>Play 56 kits across 10 beats. Swipe to change kits or tap the strip to jump to one.</p>
+            <p>Share a kit and beat. The link loops that combination for the listener without changing your playback.</p>
+          </section>
+          <section>
+            <h2>0.15.0 Alpha 1 <time datetime="2026-12-23">23 Dec 2026</time></h2>
+            <p>Grid gives each drum six pads. Performance lets each drum respond differently to step volume. Thud adds a punchier kick.</p>
+          </section>
+          <!-- changelog:end -->
+        </ui-dialog-content>
+      </ui-dialog>
+      <ui-dialog id="about">
+        <ui-dialog-backdrop hidden></ui-dialog-backdrop>
+        <ui-dialog-content id="guide" hidden>
+          <ui-dialog-close>
+            <button aria-label="Close">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" /></svg>
+            </button>
+          </ui-dialog-close>
+          <ui-dialog-title>About DRMS</ui-dialog-title>
+          <div class="guide-body" role="region" aria-label="Sound guide" tabindex="0">
+            <ui-dialog-description>Drum synth for Polyend Tracker+ and Tracker Mini</ui-dialog-description>
+            <p>DRMS makes each hit from scratch. Choose from 172 sounds, assign them to nine slots and play up to four hits at once.</p>
+            <p>Shawn Roos built DRMS for Tracker Community Edition. It combines ten original models and two dedicated generators with Plaits and stmlib by Émilie Gillet of Mutable Instruments.</p>
+            <h2>Sound guide</h2>
+            <p>On the Tracker, each sound has three character knobs. The examples below list them in order. In this player, use the six macros to shape the kit.</p>
+            <details>
+              <summary>DRMS acoustic <span>42 sounds</span></summary>
+              <h3>Membrane</h3>
+              <p>Strike a drumhead. Dampen a kick with Pillow or bring out the buzz of snare wires.</p>
+              <dl>
+                <dt>Felt Kick</dt><dd>Beater, Pillow, Shell</dd>
+                <dt>Tea Towel</dt><dd>Cloth, Wires, Tension</dd>
+                <dt>Concert Tom</dt><dd>Spot, Shell, Tension</dd>
+                <dt>Heel Toe</dt><dd>Palm, Edge, Tension</dd>
+              </dl>
+              <h3>Particles</h3>
+              <p>Scatter beads, shake pairs of jingles or scrape across teeth. Fill changes the density of the hits.</p>
+              <dl>
+                <dt>Seed Pod</dt><dd>Grain, Throw, Fill</dd>
+                <dt>Jingle Hat</dt><dd>Pairs, Swing, Fill</dd>
+                <dt>Zip Tie</dt><dd>Teeth, Pull, Fill</dd>
+              </dl>
+              <h3>Metal</h3>
+              <p>Strike, rub or scrape a resonant surface. Alloy changes how the overtones ring together.</p>
+              <dl>
+                <dt>Bell &amp; Bow</dt><dd>Position, Wash, Alloy</dd>
+                <dt>Rivet Crash</dt><dd>Rivets, Drag, Alloy</dd>
+                <dt>Bowed Glass</dt><dd>Rub, Beating, Alloy</dd>
+                <dt>Cencerro</dt><dd>Lip, Palm, Alloy</dd>
+                <dt>Spring Drop</dt><dd>Coil, Catch, Alloy</dd>
+              </dl>
+              <h3>Contact</h3>
+              <p>Short impacts make snaps, knocks and mouth sounds. Surface changes the texture of the strike.</p>
+              <dl>
+                <dt>Finger Snap</dt><dd>Cup, Nail, Surface</dd>
+                <dt>Stick Tip</dt><dd>Tip, Gap, Surface</dd>
+                <dt>Hoop Knock</dt><dd>Wood, Bounce, Surface</dd>
+                <dt>Latch</dt><dd>Travel, Weight, Surface</dd>
+                <dt>Tss Kah</dt><dd>Tongue, Air, Surface</dd>
+                <dt>Bubble</dt><dd>Lift, Pop, Surface</dd>
+              </dl>
+              <h3>String</h3>
+              <p>Move the pick along a string, mute the higher harmonics or stretch the overtones.</p>
+              <dl>
+                <dt>Palm Bass</dt><dd>Pick, Mute, Tension</dd>
+              </dl>
+              <h3>Chord</h3>
+              <p>Open a triad into a wider chord, darken the upper notes or strum up or down.</p>
+              <dl>
+                <dt>Dub Chord</dt><dd>Voicing, Shade, Strum</dd>
+              </dl>
+            </details>
+            <details>
+              <summary>DRMS digital <span>30 sounds</span></summary>
+              <h3>Phase</h3>
+              <p>Bend the waveform for a rubbery attack. Sweep sets how long the bend lasts.</p>
+              <dl>
+                <dt>Rubber Kick</dt><dd>Warp, Sweep, Edge</dd>
+              </dl>
+              <h3>Chip</h3>
+              <p>Mix pulses with clocked noise. Sweep adds stepped pitch jumps and Resync restarts the noise pattern.</p>
+              <dl>
+                <dt>Pixel Hat</dt><dd>Clock, Sweep, Resync</dd>
+              </dl>
+              <h3>Wave</h3>
+              <p>Blend a ramp with a sine wave, tilt it to one side and fold the peaks for a sharper buzz.</p>
+              <dl>
+                <dt>Fold Kick</dt><dd>Shape, Skew, Fold</dd>
+              </dl>
+              <h3>Struck</h3>
+              <p>A short hit sets a virtual wire vibrating. Soften the strike, damp the ring or change the tension.</p>
+              <dl>
+                <dt>Cable Drum</dt><dd>Excite, Damp, Tension</dd>
+              </dl>
+            </details>
+            <details>
+              <summary>DRMS generators <span>11 sounds</span></summary>
+              <h3>Clap</h3>
+              <p>Space out bursts of filtered noise. Turn up Crowd to go from a single clap to a roomful of hands.</p>
+              <dl>
+                <dt>Bleachers</dt><dd>Spread, Tone, Crowd</dd>
+              </dl>
+              <h3>Cowbell</h3>
+              <p>Two square waves make a metallic clang. Detune pulls their pitches apart.</p>
+              <dl>
+                <dt>Rail Bell</dt><dd>Tone, Detune, Ring</dd>
+              </dl>
+            </details>
+            <details>
+              <summary>Plaits drums <span>50 sounds</span></summary>
+              <h3>Kicks</h3>
+              <p>A fast pitch drop gives the kick its punch. Balance the click against the low end.</p>
+              <dl>
+                <dt>Nine Punch</dt><dd>Punch, Click, Weight</dd>
+              </dl>
+              <h3>Toms and hand drums</h3>
+              <p>Shape the strike and bring out a hollow overtone above the drum’s main pitch.</p>
+              <dl>
+                <dt>Floor Tom</dt><dd>Punch, Tone, Hollow</dd>
+              </dl>
+              <h3>Snares</h3>
+              <p>Balance the pitched shell against the snap and rattle of the wires.</p>
+              <dl>
+                <dt>Nine Snare</dt><dd>Snap, Shell, Rattle</dd>
+              </dl>
+              <h3>Hats and shakers</h3>
+              <p>A cluster of square waves gives each tick a metallic edge. Blend in noise for a softer hiss.</p>
+              <dl>
+                <dt>Closed Hat</dt><dd>Noise, Tone, Metal</dd>
+              </dl>
+              <h3>Cymbals and rides</h3>
+              <p>Ring modulation creates a wash of clashing tones. Adjust the noise, brightness and metallic ring.</p>
+              <dl>
+                <dt>Bronze Cymbal</dt><dd>Noise, Tone, Metal</dd>
+              </dl>
+            </details>
+            <details>
+              <summary>Plaits voices <span>39 sounds</span></summary>
+              <h3>FM</h3>
+              <p>One oscillator changes the pitch of another. Set their frequency ratio, modulation depth and feedback for bells, zaps and bass.</p>
+              <dl>
+                <dt>Rim Shot</dt><dd>Ratio, Index, Feedback</dd>
+              </dl>
+              <h3>Speech</h3>
+              <p>Change the vowel and the size of the throat. Accent shapes the start of each syllable.</p>
+              <dl>
+                <dt>Yah</dt><dd>Mouth, Throat, Accent</dd>
+              </dl>
+              <h3>Modal</h3>
+              <p>A virtual mallet excites a set of resonances. Change their spacing, brightness and the strike.</p>
+              <dl>
+                <dt>Wood Block</dt><dd>Struct, Bright, Mallet</dd>
+              </dl>
+            </details>
+            <h2>On every sound</h2>
+            <p>Tune sets the pitch. Pitch Env and Pitch Decay set how far and how fast it drops. Attack and Decay shape the volume over time. Thud makes the initial hit louder relative to the tail.</p>
+            <p>Filter cuts lows or highs. Drive Send and Squash Send set how much distortion and compression each sound gets. Velocity controls let you change the sound with step volume.</p>
+          </div>
+        </ui-dialog-content>
+      </ui-dialog>
     </footer>
     <p id="notice" role="status"></p>
   </body>
