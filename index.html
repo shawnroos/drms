@@ -86,7 +86,7 @@
         </ui-button>
         <ui-dialog id="release">
           <ui-dialog-trigger>
-            <button id="download" aria-label="Download DRMS 0.15.0 Alpha 2">
+            <button id="download" aria-label="Download DRMS 0.15.0 Alpha 3">
               <span>Download</span>
               <svg aria-hidden="true" viewBox="0 0 24 24">
               <path
@@ -104,22 +104,22 @@
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" /></svg>
               </button>
             </ui-dialog-close>
-            <ui-dialog-title>DRMS 0.15.0 Alpha 2</ui-dialog-title>
+            <ui-dialog-title>DRMS 0.15.0 Alpha 3</ui-dialog-title>
             <ui-dialog-description>DRMS is currently in early alpha.</ui-dialog-description>
             <p>For Tracker+ and Tracker Mini with Community Edition 1.1.1. Hardware testing is still pending.</p>
             <div class="packages">
-              <p>Choose one of three versions of the same 56 kits. Each ZIP includes the synth. Back up your SD card before installing.</p>
-              <a href="alpha/DRMS-0.15.0-alpha.2-Grid.zip" download
+              <p>Back up your SD card first. Each ZIP includes the synth. If you have Alpha 2, replace only DRMS.psyn and keep your patches.</p>
+              <a href="alpha/DRMS-0.15.0-alpha.3-Grid.zip" download
                  aria-label="Download Grid, 56 kits" aria-describedby="grid-description">
                 <span>Grid</span><span class="count">56 kits</span>
                 <span id="grid-description" class="description">Play eight drums across all 48 pads on Tracker+. Each drum gets six pads, so a snare roll or cymbal choke takes one tap.</span>
               </a>
-              <a href="alpha/DRMS-0.15.0-alpha.2-Performance.zip" download
+              <a href="alpha/DRMS-0.15.0-alpha.3-Performance.zip" download
                  aria-label="Download Performance, 56 kits" aria-describedby="performance-description">
                 <span>Performance</span><span class="count">56 kits</span>
                 <span id="performance-description" class="description">Vary step volume to change how each drum sounds. Six macros let you shape one or two sounds at a time.</span>
               </a>
-              <a href="alpha/DRMS-0.15.0-alpha.2-Thud.zip" download
+              <a href="alpha/DRMS-0.15.0-alpha.3-Thud.zip" download
                  aria-label="Download Thud, 56 kits and two Hats kits" aria-describedby="thud-description">
                 <span>Thud</span><span class="count">56 + 2 kits</span>
                 <span id="thud-description" class="description">Turn M1 for a punchier kick. Includes two extra kits in Hats: 888 and 999. Turn M3 to open or close the hats.</span>
@@ -190,6 +190,12 @@
           </ui-dialog-close>
           <ui-dialog-title>Changelog</ui-dialog-title>
           <!-- changelog:start -->
+          <section>
+            <h2>0.15.0 Alpha 3 <time datetime="2026-12-25">25 Dec 2026</time></h2>
+            <p>DRMS uses fewer ARM instructions for overlapping hits, Drive, vocal sounds, hats and cymbals. In emulator tests across 58 kits, four-hit patterns used 4.60% fewer instructions on average than Alpha 2.</p>
+            <p>All 1,936 automation tests used fewer instructions on average and at their peaks. The busiest audio block dropped from 420,619 to 407,919 instructions, a 3.02% reduction.</p>
+            <p>All 176 sounds and four simultaneous hits are still available. Stereo output and voice activity matched Alpha 2 exactly across 20,668 audio blocks. All 170 supplied patches are unchanged.</p>
+          </section>
           <section>
             <h2>0.15.0 Alpha 2 <time datetime="2026-12-25">25 Dec 2026</time></h2>
             <p>The 888 and 999 each get a new closed and open hi-hat, bringing DRMS to 176 sounds.</p>
